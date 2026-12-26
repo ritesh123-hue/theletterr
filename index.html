@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Universe ❤️</title>
+  <meta name="description" content="Our Little Universe — a small romantic world created especially for you." />
+
+  <!-- Elegant Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Kalam:wght@300;400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       STYLE.CSS — OUR LITTLE UNIVERSE ❤️
+       Dreamy Romantic Blush & Orchid Theme
+       ========================================================================== */
+
+    :root {
+      --blush-pink: #FCE4EC;
+      --orchid-pink: #F4B6CE;
+      --dusty-rose: #E8C5D5;
+      --soft-white: #FFF8FB;
+      --deep-plum: #765268;
+      --rich-plum: #4D3042;
+      --rose-accent: #D96B98;
+      --rose-deep: #B84A7A;
+      --gold-soft: #F3D1DC;
+      --glass-bg: rgba(255, 248, 251, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --shadow-soft: 0 18px 45px rgba(118, 82, 104, 0.14);
+      --shadow-glow: 0 10px 30px rgba(217, 107, 152, 0.28);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Dancing Script', cursive;
+      --font-handwriting: 'Kalam', cursive;
+      --font-ui: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --transition-smooth: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--rich-plum);
+      background: radial-gradient(circle at 18% 20%, #FFF8FB 0%, #FCE4EC 48%, #F6D2E1 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      selection-background-color: var(--orchid-pink);
+    }
+
+    ::selection {
+      background: var(--orchid-pink);
+      color: var(--rich-plum);
+    }
+
+    /* --------------------------------------------------------------------------
+       AMBIENT ROMANTIC LAYER (GLOW ORBS, HEARTS, ORCHID PETALS)
+       -------------------------------------------------------------------------- */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+
+    .glow-orb.orb-1 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(244, 182, 206, 0.85), rgba(252, 228, 236, 0));
+      top: -12%;
+      left: -10%;
+    }
+
+    .glow-orb.orb-2 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 480px;
+      max-height: 480px;
+      background: radial-gradient(circle, rgba(255, 248, 251, 0.95), rgba(232, 197, 213, 0));
+      bottom: -10%;
+      right: -8%;
+      animation-delay: -6s;
+    }
+
+    .glow-orb.orb-3 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 380px;
+      max-height: 380px;
+      background: radial-gradient(circle, rgba(232, 197, 213, 0.72), rgba(252, 228, 236, 0));
+      top: 42%;
+      left: 58%;
+      animation-delay: -11s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -22px) scale(1.06); }
+      100% { transform: translate(-18px, 20px) scale(0.96); }
+    }
+
+    #floating-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .float-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 8px rgba(217, 107, 152, 0.4));
+    }
+
+    .fall-petal {
+      position: absolute;
+      top: -45px;
+      opacity: 0;
+      animation: petalFall linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(184, 74, 122, 0.16));
+    }
+
+    .glow-sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8FB 0%, rgba(244, 182, 206, 0.6) 60%, transparent 100%);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.75) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-112vh) translateX(var(--drift, 30px)) scale(1.15) rotate(var(--spin, 18deg)); opacity: 0; }
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.72; }
+      100% { transform: translateY(112vh) translateX(var(--drift, 55px)) rotate(var(--spin, 240deg)); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.3); }
+    }
+
+    /* --------------------------------------------------------------------------
+       SUBTLE TOP NAVIGATION & NOW PLAYING PILL
+       -------------------------------------------------------------------------- */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      pointer-events: none;
+    }
+
+    .nav-back-btn, .mini-audio-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 248, 251, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 182, 206, 0.75);
+      color: var(--deep-plum);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(118, 82, 104, 0.1);
+      transition: transform 0.25s ease, background 0.25s ease, opacity 0.35s ease;
+    }
+
+    .nav-back-btn:hover, .mini-audio-pill:hover {
+      background: #FFF8FB;
+      transform: translateY(-2px);
+    }
+
+    .nav-back-btn.is-hidden, .mini-audio-pill.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .page-dots {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 248, 251, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(118, 82, 104, 0.08);
+    }
+
+    .page-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--dusty-rose);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.35s ease;
+    }
+
+    .page-dot.active {
+      width: 26px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--rose-accent), var(--orchid-pink));
+      box-shadow: 0 0 12px rgba(217, 107, 152, 0.55);
+    }
+
+    .mini-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .mini-eq span {
+      width: 2.5px;
+      background: var(--rose-accent);
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .mini-eq span:nth-child(2) { animation-delay: 0.2s; }
+    .mini-eq span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* --------------------------------------------------------------------------
+       PAGE CONTAINERS & TRANSITIONS
+       -------------------------------------------------------------------------- */
+    .pages-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+    }
+
+    .page-section {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 88px 20px 64px;
+      opacity: 0;
+      transform: translateY(22px) scale(0.99);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-section.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* --------------------------------------------------------------------------
+       SHARED BUTTONS & TYPOGRAPHY
+       -------------------------------------------------------------------------- */
+    .romantic-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #E378A4 0%, #C95B8A 100%);
+      color: #FFF8FB;
+      font-family: var(--font-ui);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(201, 91, 138, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+      overflow: hidden;
+      min-height: 54px;
+    }
+
+    .romantic-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.7s ease;
+    }
+
+    .romantic-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(201, 91, 138, 0.44);
+    }
+
+    .romantic-btn:hover::before {
+      left: 140%;
+    }
+
+    .romantic-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .romantic-btn.secondary-btn {
+      background: rgba(255, 248, 251, 0.88);
+      color: var(--deep-plum);
+      border: 1.5px solid var(--orchid-pink);
+      box-shadow: 0 10px 26px rgba(118, 82, 104, 0.14);
+    }
+
+    .romantic-btn.secondary-btn:hover {
+      background: #FFF8FB;
+      box-shadow: 0 16px 34px rgba(217, 107, 152, 0.24);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--rose-deep);
+      background: rgba(255, 248, 251, 0.72);
+      border: 1px solid rgba(244, 182, 206, 0.7);
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(118, 82, 104, 0.06);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 600;
+      color: var(--rich-plum);
+      text-align: center;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.02rem;
+      color: var(--deep-plum);
+      text-align: center;
+      max-width: 580px;
+      line-height: 1.65;
+      margin-bottom: 38px;
+    }
+
+    /* ==========================================================================
+       PAGE 1: WELCOME SCREEN ❤️
+       ========================================================================== */
+    #page-welcome {
+      text-align: center;
+      padding-top: 72px;
+    }
+
+    .welcome-card {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      padding: clamp(36px, 6vw, 68px) clamp(24px, 5vw, 56px);
+      background: rgba(255, 248, 251, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 36px;
+      box-shadow: 0 26px 70px rgba(118, 82, 104, 0.14), inset 0 0 45px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+
+    .welcome-orchid-corner {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      opacity: 0.72;
+      pointer-events: none;
+      animation: gentleSway 6.5s ease-in-out infinite alternate;
+    }
+
+    .welcome-orchid-corner.top-left {
+      top: -18px;
+      left: -18px;
+    }
+
+    .welcome-orchid-corner.bottom-right {
+      bottom: -18px;
+      right: -18px;
+      transform: rotate(180deg);
+      animation-delay: -3s;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(5deg) scale(1.04); }
+    }
+
+    .welcome-universe-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(252, 228, 236, 0.9), rgba(255, 248, 251, 0.95));
+      border: 1px solid rgba(244, 182, 206, 0.8);
+      color: var(--deep-plum);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 20px rgba(217, 107, 152, 0.12);
+    }
+
+    .welcome-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.2vw, 3.55rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--rich-plum);
+      margin-bottom: 22px;
+      text-shadow: 0 2px 24px rgba(255, 255, 255, 0.9);
+    }
+
+    .welcome-headline span.highlight {
+      color: var(--rose-deep);
+      font-style: italic;
+    }
+
+    .welcome-subline {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 4.2vw, 2.5rem);
+      color: var(--deep-plum);
+      margin-bottom: 38px;
+      line-height: 1.35;
+    }
+
+    .heartbeat-btn {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 12px 30px rgba(201, 91, 138, 0.34), 0 0 0 0 rgba(244, 182, 206, 0.55); }
+      50% { box-shadow: 0 16px 38px rgba(201, 91, 138, 0.48), 0 0 0 14px rgba(244, 182, 206, 0); }
+    }
+
+    /* ==========================================================================
+       PAGE 2: OUR LITTLE MEMORIES 🌷
+       ========================================================================== */
+    #page-memories {
+      justify-content: flex-start;
+      padding-top: 96px;
+    }
+
+    .memories-container {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .memories-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 46px;
+    }
+
+    .memory-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(118, 82, 104, 0.2);
+      border-color: var(--orchid-pink);
+    }
+
+    .memory-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .memory-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: rgba(252, 228, 236, 0.9);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(244, 182, 206, 0.7);
+      white-space: nowrap;
+    }
+
+    .memory-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--rich-plum);
+      line-height: 1.2;
+    }
+
+    .memory-datetime {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--deep-plum);
+    }
+
+    .datetime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 248, 251, 0.9);
+      border: 1px solid rgba(232, 197, 213, 0.9);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Memory 1: Romantic Frame */
+    .romantic-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      padding: 10px;
+      background: linear-gradient(135deg, #FFF8FB, #FCE4EC, #F4B6CE);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 10px 26px rgba(118, 82, 104, 0.12);
+      cursor: pointer;
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: transform 0.35s ease;
+    }
+
+    .romantic-photo-frame:hover {
+      transform: scale(1.015);
+    }
+
+    .romantic-photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFF8FB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .romantic-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .romantic-photo-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(77, 48, 66, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFF8FB;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    /* Memory 4: Cinema Frame */
+    .cinema-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      padding: 12px 18px;
+      background: linear-gradient(145deg, #5A384D 0%, #765268 50%, #4A2B3E 100%);
+      box-shadow: 0 14px 32px rgba(77, 48, 66, 0.25), inset 0 0 0 1px rgba(244, 182, 206, 0.38);
+      cursor: pointer;
+      overflow: hidden;
+      margin-bottom: 16px;
+      transition: transform 0.35s ease;
+    }
+
+    .cinema-frame::before, .cinema-frame::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 8px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 248, 251, 0.55) 0px,
+        rgba(255, 248, 251, 0.55) 7px,
+        transparent 7px,
+        transparent 15px
+      );
+      pointer-events: none;
+    }
+
+    .cinema-frame::before { left: 5px; }
+    .cinema-frame::after { right: 5px; }
+
+    .cinema-frame:hover {
+      transform: scale(1.015);
+    }
+
+    .cinema-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #2C1824;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .cinema-frame:hover .cinema-inner img {
+      transform: scale(1.07);
+      filter: brightness(1.05);
+    }
+
+    /* Asset Missing Helper (only visible if user previews before adding files to assets/) */
+    .asset-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(252, 228, 236, 0.92), rgba(255, 248, 251, 0.96));
+      color: var(--deep-plum);
+      gap: 8px;
+    }
+
+    .asset-fallback.show {
+      display: flex;
+    }
+
+    .asset-fallback p {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      max-width: 260px;
+    }
+
+    .asset-fallback code {
+      background: rgba(244, 182, 206, 0.42);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--rich-plum);
+    }
+
+    .preview-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--rose-accent);
+      color: #FFF8FB;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .preview-upload-label:hover {
+      background: var(--rose-deep);
+      transform: scale(1.03);
+    }
+
+    .preview-upload-input {
+      display: none;
+    }
+
+    /* Memory 2: Phone Call Visual */
+    .call-visual-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, #FFF8FB 0%, #FCE4EC 58%, #F4B6CE 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 32px rgba(255, 255, 255, 0.75);
+    }
+
+    .phone-glow-ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E378A4, #C95B8A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(217, 107, 152, 0.55);
+      animation: phoneFloat 3.4s ease-in-out infinite;
+    }
+
+    .phone-glow-ring::before, .phone-glow-ring::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(217, 107, 152, 0.42);
+      animation: callRipple 2.6s ease-out infinite;
+    }
+
+    .phone-glow-ring::after {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    @keyframes callRipple {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .voice-waves {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+    }
+
+    .voice-waves span {
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(to top, var(--rose-accent), var(--orchid-pink));
+      animation: voicePulse 1.4s ease-in-out infinite;
+    }
+
+    .voice-waves span:nth-child(1) { height: 10px; animation-delay: 0.0s; }
+    .voice-waves span:nth-child(2) { height: 22px; animation-delay: 0.15s; }
+    .voice-waves span:nth-child(3) { height: 16px; animation-delay: 0.3s; }
+    .voice-waves span:nth-child(4) { height: 26px; animation-delay: 0.45s; }
+    .voice-waves span:nth-child(5) { height: 14px; animation-delay: 0.6s; }
+    .voice-waves span:nth-child(6) { height: 20px; animation-delay: 0.75s; }
+    .voice-waves span:nth-child(7) { height: 11px; animation-delay: 0.9s; }
+
+    @keyframes voicePulse {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.65; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .call-tap-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--deep-plum);
+      background: rgba(255, 248, 251, 0.82);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Memory 3: Custom Pink Music Player */
+    .music-player-box {
+      position: relative;
+      width: 100%;
+      min-height: 215px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #FFF8FB 0%, #FCE4EC 62%, #F4C4D8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.75), 0 10px 24px rgba(118, 82, 104, 0.1);
+    }
+
+    .music-top-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .vinyl-disc {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8FB 0 11px, #D96B98 12px 19px, #765268 20px 23px, #58394C 24px 34px);
+      box-shadow: 0 8px 20px rgba(118, 82, 104, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl {
+      to { transform: rotate(360deg); }
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-track-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--rich-plum);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status-text {
+      font-size: 0.82rem;
+      color: var(--deep-plum);
+      margin-top: 3px;
+    }
+
+    .music-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-pause-btn {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #E378A4, #B84A7A);
+      color: #FFF8FB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(184, 74, 122, 0.36);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .play-pause-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 26px rgba(184, 74, 122, 0.48);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .progress-bar-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(118, 82, 104, 0.16);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #F4B6CE, #D96B98, #B84A7A);
+      transition: width 0.12s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+    }
+
+    .audio-fallback-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 248, 251, 0.88);
+      border: 1px dashed var(--orchid-pink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      color: var(--deep-plum);
+    }
+
+    .audio-fallback-bar.show {
+      display: flex;
+    }
+
+    .memory-caption {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--rich-plum);
+      line-height: 1.48;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* ==========================================================================
+       PAGE 3: A SECRET LOVE LETTER 💌
+       ========================================================================== */
+    #page-letter {
+      justify-content: flex-start;
+      padding-top: 96px;
+    }
+
+    .letter-stage {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Closed Envelope Experience */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 16px;
+      transition: opacity 0.6s ease, transform 0.65s ease;
+    }
+
+    .envelope-wrapper.hidden-stage {
+      display: none;
+    }
+
+    .envelope-heading {
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      color: var(--rich-plum);
+      margin-bottom: 30px;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: min(350px, 86vw);
+      height: 235px;
+      perspective: 1000px;
+      margin-bottom: 34px;
+      cursor: pointer;
+      filter: drop-shadow(0 24px 40px rgba(118, 82, 104, 0.2));
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #FFF8FB 0%, #FCE4EC 100%);
+      border-radius: 18px;
+      border: 1.5px solid rgba(244, 182, 206, 0.85);
+      overflow: hidden;
+    }
+
+    /* Inner Letter Slip Peek */
+    .envelope-paper-slip {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 175px;
+      background: #FFFDFD;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 197, 213, 0.85);
+      box-shadow: 0 6px 20px rgba(118, 82, 104, 0.1);
+      transform: translateY(25px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2;
+    }
+
+    .envelope-paper-slip span {
+      font-family: var(--font-script);
+      font-size: 1.45rem;
+      color: var(--rose-deep);
+    }
+
+    /* Envelope Bottom & Side Folds */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #F9DCE7 0%, #FCE8F0 50%, #F4C7DA 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.45), rgba(244, 182, 206, 0.4));
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 132px;
+      background: linear-gradient(180deg, #F6C8DB 0%, #FCE4EC 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      box-shadow: 0 8px 18px rgba(118, 82, 104, 0.14);
+    }
+
+    /* Orchid Wax Seal */
+    .orchid-seal {
+      position: absolute;
+      top: 94px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F7C7DC 0%, #D96B98 62%, #B44877 100%);
+      border: 2.5px solid rgba(255, 248, 251, 0.88);
+      box-shadow: 0 8px 24px rgba(180, 72, 119, 0.42), 0 0 18px rgba(244, 182, 206, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.55s ease, opacity 0.45s ease;
+    }
+
+    /* Opening Animation State */
+    .envelope-scene.opening .orchid-seal {
+      transform: translate(-50%, -50%) scale(1.25) rotate(24deg);
+      opacity: 0;
+    }
+
+    .envelope-scene.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-scene.opening .envelope-paper-slip {
+      transform: translateY(-72px);
+    }
+
+    /* Opened Glowing Letter Paper */
+    .letter-paper-wrapper {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-paper-wrapper.revealed {
+      display: flex;
+    }
+
+    .letter-paper-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(180deg, #FFFDFD 0%, #FFF8FB 52%, #FDF0F5 100%);
+      border: 1.5px solid rgba(244, 182, 206, 0.85);
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 56px) clamp(22px, 5vw, 54px);
+      box-shadow:
+        0 24px 65px rgba(118, 82, 104, 0.16),
+        0 0 45px rgba(244, 182, 206, 0.42),
+        inset 0 0 40px rgba(255, 255, 255, 0.9);
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(244, 182, 206, 0.45);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .letter-top-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .ornament-line {
+      height: 1px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, var(--orchid-pink), transparent);
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-handwriting);
+      font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+      font-weight: 400;
+      line-height: 1.95;
+      color: var(--rich-plum);
+      text-align: left;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.35em;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-bottom-ornament {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       PAGE 4: THE FINAL PROPOSAL 💍
+       ========================================================================== */
+    #page-proposal {
+      padding: 78px 18px 54px;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 248, 251, 0.88) 0%, rgba(252, 228, 236, 0.72) 55%, rgba(244, 182, 206, 0.55) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .proposal-stage {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Custom Romantic Proposal Illustration Showcase */
+    .proposal-scene-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFEBF3 0%, #FBD6E6 52%, #F4B6CE 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 28px 75px rgba(118, 82, 104, 0.22), 0 0 55px rgba(244, 182, 206, 0.55);
+      margin-bottom: 28px;
+    }
+
+    .proposal-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .svg-glow-pulse {
+      animation: svgGlow 4.2s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    .svg-heart-bob {
+      animation: svgBob 3.6s ease-in-out infinite alternate;
+    }
+
+    .svg-heart-bob-2 {
+      animation: svgBob 4.4s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes svgGlow {
+      0% { opacity: 0.65; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes svgBob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* Proposal Content Glass Panel */
+    .proposal-content-box {
+      width: 100%;
+      max-width: 740px;
+      background: rgba(255, 248, 251, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      padding: clamp(26px, 4.5vw, 44px) clamp(20px, 4vw, 42px);
+      box-shadow: 0 20px 55px rgba(118, 82, 104, 0.16);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .proposal-lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--rich-plum);
+      margin-bottom: 18px;
+    }
+
+    .proposal-question {
+      font-family: var(--font-script);
+      font-size: clamp(2.35rem, 6vw, 3.6rem);
+      color: var(--rose-deep);
+      margin-bottom: 30px;
+      text-shadow: 0 4px 20px rgba(244, 182, 206, 0.65);
+    }
+
+    .proposal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .proposal-choice-btn {
+      flex: 1 1 230px;
+      max-width: 280px;
+      min-height: 58px;
+      font-size: 1.02rem;
+    }
+
+    /* Proposal Response Views (YES & TIME NEEDED) */
+    .proposal-view {
+      display: none;
+      animation: gentleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .proposal-view.active {
+      display: block;
+    }
+
+    @keyframes gentleReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .celebration-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .celebration-sub {
+      font-family: var(--font-script);
+      font-size: clamp(1.55rem, 3.8vw, 2.2rem);
+      color: var(--deep-plum);
+      margin-bottom: 26px;
+    }
+
+    .respectful-message {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--rich-plum);
+      margin-bottom: 28px;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX & INTERACTIVE MODALS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(58, 34, 49, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      background: #FFF8FB;
+      border: 1.5px solid rgba(244, 182, 206, 0.85);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 30px 80px rgba(34, 14, 27, 0.45);
+      transform: scale(0.88) translateY(16px);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 182, 206, 0.85);
+      background: rgba(255, 248, 251, 0.95);
+      color: var(--rich-plum);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--blush-pink);
+      transform: rotate(90deg);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 66vh;
+      border-radius: 18px;
+      object-fit: contain;
+      box-shadow: 0 12px 32px rgba(77, 48, 66, 0.16);
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--rich-plum);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .modal-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .modal-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--deep-plum);
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .call-modal-dialog {
+      max-width: 480px;
+      padding: 40px 28px 34px;
+      text-align: center;
+      background: radial-gradient(circle at top, #FFF8FB 0%, #FCE4EC 100%);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .memories-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-bar {
+        padding: 12px 14px;
+      }
+
+      .nav-back-btn, .mini-audio-pill {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+      }
+
+      .page-section {
+        padding: 82px 14px 48px;
+      }
+
+      .welcome-card {
+        border-radius: 28px;
+      }
+
+      .welcome-orchid-corner {
+        width: 105px;
+        height: 105px;
+      }
+
+      .memory-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .proposal-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .proposal-choice-btn {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+      }
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Romantic Glow Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Floating Hearts, Orchids, and Falling Petals Layer -->
+  <div id="floating-particles" aria-hidden="true"></div>
+
+  <!-- Proposal Celebration Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Header Navigation -->
+  <header class="top-bar">
+    <button id="nav-back-btn" class="nav-back-btn is-hidden" type="button" aria-label="Go to previous page">
+      <span>←</span>
+      <span>Back</span>
+    </button>
+
+    <nav class="page-dots" aria-label="Story progress">
+      <button class="page-dot active" type="button" data-target="page-welcome" aria-label="Welcome Screen"></button>
+      <button class="page-dot" type="button" data-target="page-memories" aria-label="Our Little Memories"></button>
+      <button class="page-dot" type="button" data-target="page-letter" aria-label="A Secret Love Letter"></button>
+      <button class="page-dot" type="button" data-target="page-proposal" aria-label="The Final Proposal"></button>
+    </nav>
+
+    <button id="mini-audio-pill" class="mini-audio-pill is-hidden" type="button" aria-label="Toggle Our First Song">
+      <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="mini-audio-label">Playing</span>
+    </button>
+  </header>
+
+  <main class="pages-wrapper">
+
+    <!-- ======================================================================
+         PAGE 1: WELCOME SCREEN ❤️
+         ====================================================================== -->
+    <section id="page-welcome" class="page-section active visible" aria-labelledby="welcome-heading">
+      <div class="welcome-card">
+        <!-- Corner Decorative Orchid SVG -->
+        <svg class="welcome-orchid-corner top-left" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <g opacity="0.92">
+            <path d="M22 130 C45 90, 75 65, 130 34" stroke="#C58BA6" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="64" cy="64" rx="22" ry="13" transform="rotate(-35 64 64)" fill="#F7C7DC"/>
+            <ellipse cx="94" cy="56" rx="22" ry="13" transform="rotate(28 94 56)" fill="#F4B6CE"/>
+            <ellipse cx="78" cy="40" rx="14" ry="22" fill="#FFF2F7"/>
+            <ellipse cx="68" cy="84" rx="16" ry="12" transform="rotate(20 68 84)" fill="#FCE4EC"/>
+            <ellipse cx="92" cy="80" rx="16" ry="12" transform="rotate(-22 92 80)" fill="#F9D2E2"/>
+            <circle cx="79" cy="64" r="7" fill="#D96B98"/>
+            <circle cx="79" cy="64" r="3" fill="#FFF8FB"/>
+          </g>
+        </svg>
+
+        <svg class="welcome-orchid-corner bottom-right" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <g opacity="0.92">
+            <path d="M22 130 C45 90, 75 65, 130 34" stroke="#C58BA6" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="64" cy="64" rx="22" ry="13" transform="rotate(-35 64 64)" fill="#F7C7DC"/>
+            <ellipse cx="94" cy="56" rx="22" ry="13" transform="rotate(28 94 56)" fill="#F4B6CE"/>
+            <ellipse cx="78" cy="40" rx="14" ry="22" fill="#FFF2F7"/>
+            <ellipse cx="68" cy="84" rx="16" ry="12" transform="rotate(20 68 84)" fill="#FCE4EC"/>
+            <ellipse cx="92" cy="80" rx="16" ry="12" transform="rotate(-22 92 80)" fill="#F9D2E2"/>
+            <circle cx="79" cy="64" r="7" fill="#D96B98"/>
+            <circle cx="79" cy="64" r="3" fill="#FFF8FB"/>
+          </g>
+        </svg>
+
+        <div class="welcome-universe-tag">
+          <span>✦</span>
+          <span>Our Little Universe ❤️</span>
+          <span>✦</span>
+        </div>
+
+        <h1 id="welcome-heading" class="welcome-headline">
+          Some stories begin with a hi.<br />
+          <span class="highlight">Ours became my favourite story.</span>
+        </h1>
+
+        <p class="welcome-subline">Hey, my favourite person... ❤️</p>
+
+        <button id="btn-open-heart" class="romantic-btn heartbeat-btn" type="button">
+          <span>Open My Heart</span>
+          <span aria-hidden="true">💗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: OUR LITTLE MEMORIES 🌷
+         ====================================================================== -->
+    <section id="page-memories" class="page-section" aria-labelledby="memories-heading">
+      <div class="memories-container">
+        <div class="section-eyebrow">🌷 Chapter One</div>
+        <h2 id="memories-heading" class="section-title">Our Little Memories 🌷</h2>
+        <p class="section-subtitle">
+          Every first moment with you holds a special place in my heart. Tap any memory to relive it closely.
+        </p>
+
+        <div class="memories-grid">
+          <!-- MEMORY 1: OUR FIRST ONLINE MEETING 💬 -->
+          <article class="memory-card" id="card-first-meeting">
+            <div class="memory-card-header">
+              <div>
+                <h3 class="memory-title">Our First Online Meeting 💬</h3>
+                <div class="memory-datetime">
+                  <span class="datetime-pill">📅 September 10th</span>
+                  <span class="datetime-pill">🕒 12:59 PM</span>
+                </div>
+              </div>
+              <span class="memory-badge">Memory 01</span>
+            </div>
+
+            <div class="romantic-photo-frame" id="trigger-first-meeting" role="button" tabindex="0" aria-label="View Our First Online Meeting screenshot in larger view">
+              <div class="romantic-photo-inner">
+                <img
+                  id="img-first-meeting"
+                  src="assets/first_meet.jpeg"
+                  alt="Screenshot of our first online message on September 10th at 12:59 PM"
+                />
+                <div class="asset-fallback" id="fallback-first-meeting">
+                  <span style="font-size:1.7rem;">💬</span>
+                  <p>Place your uploaded screenshot at <code>assets/first_meet.jpeg</code> to display it automatically.</p>
+                  <label class="preview-upload-label" onclick="event.stopPropagation()">
+                    <span>Preview Local Screenshot</span>
+                    <input type="file" accept="image/*" class="preview-upload-input" id="upload-first-meeting" />
+                  </label>
+                </div>
+                <span class="zoom-hint" id="hint-first-meeting">🔍 Tap to zoom</span>
+              </div>
+            </div>
+
+            <p class="memory-caption">"The little message that started something beautiful. ❤️"</p>
+          </article>
+
+          <!-- MEMORY 2: OUR FIRST CALL 📞 -->
+          <article class="memory-card" id="card-first-call">
+            <div class="memory-card-header">
+              <div>
+                <h3 class="memory-title">Our First Call 📞</h3>
+                <div class="memory-datetime">
+                  <span class="datetime-pill">📅 October 3rd</span>
+                  <span class="datetime-pill">🕒 8:33 PM</span>
+                </div>
+              </div>
+              <span class="memory-badge">Memory 02</span>
+            </div>
+
+            <div class="call-visual-stage" id="trigger-first-call" role="button" tabindex="0" aria-label="Open Our First Call memory">
+              <div class="phone-glow-ring" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF8FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="voice-waves" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="call-tap-hint">Tap to relive this moment ✨</span>
+            </div>
+
+            <p class="memory-caption">"The first time I heard your voice. A moment I'll always remember."</p>
+          </article>
+
+          <!-- MEMORY 3: OUR FIRST SONG TOGETHER 🎶 -->
+          <article class="memory-card" id="card-first-song">
+            <div class="memory-card-header">
+              <div>
+                <h3 class="memory-title">Our First Song Together 🎶</h3>
+                <div class="memory-datetime">
+                  <span class="datetime-pill">📅 October 12th</span>
+                  <span class="datetime-pill">🕒 8:35 PM</span>
+                </div>
+              </div>
+              <span class="memory-badge">Memory 03</span>
+            </div>
+
+            <div class="music-player-box">
+              <!-- Actual Uploaded MP3 File -->
+              <audio id="our-song-audio" src="assets/Hrudayam%20Jaripe%20-%20SenSongsmp3.Co.mp3" preload="metadata"></audio>
+
+              <div class="music-top-row">
+                <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true"></div>
+                <div class="music-meta">
+                  <div class="music-track-name">Hrudayam Jaripe</div>
+                  <div class="music-status-text" id="audio-status-text">Press play to listen together 🎶</div>
+                </div>
+              </div>
+
+              <div class="music-controls-row">
+                <button id="play-pause-btn" class="play-pause-btn" type="button" aria-label="Play song">
+                  <svg id="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg id="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                  </svg>
+                </button>
+
+                <div class="progress-wrap">
+                  <div class="progress-bar-track" id="progress-track" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                  </div>
+                  <div class="time-row">
+                    <span id="current-time">0:00</span>
+                    <span id="total-duration">0:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-fallback-bar" id="fallback-audio">
+                <span>Place <strong>Hrudayam Jaripe - SenSongsmp3.Co.mp3</strong> in <code>assets/</code></span>
+                <label class="preview-upload-label">
+                  <span>Load MP3 to Preview</span>
+                  <input type="file" accept="audio/*" class="preview-upload-input" id="upload-first-song" />
+                </label>
+              </div>
+            </div>
+
+            <p class="memory-caption">"That song became special because I listened to it with you. 🎶"</p>
+          </article>
+
+          <!-- MEMORY 4: OUR FIRST MOVIE TOGETHER 🎬 -->
+          <article class="memory-card" id="card-first-movie">
+            <div class="memory-card-header">
+              <div>
+                <h3 class="memory-title">Our First Movie Together 🎬</h3>
+                <div class="memory-datetime">
+                  <span class="datetime-pill">📅 December 7th</span>
+                  <span class="datetime-pill">🕒 7:41 PM</span>
+                </div>
+              </div>
+              <span class="memory-badge">Memory 04</span>
+            </div>
+
+            <div class="cinema-frame" id="trigger-first-movie" role="button" tabindex="0" aria-label="View Our First Movie Together photo in larger view">
+              <div class="cinema-inner">
+                <img
+                  id="img-first-movie"
+                  src="assets/Scene008.jpg"
+                  alt="Our first movie together on December 7th at 7:41 PM"
+                />
+                <div class="asset-fallback" id="fallback-first-movie">
+                  <span style="font-size:1.7rem;">🎬</span>
+                  <p>Place your uploaded movie photo at <code>assets/Scene008.jpg</code> to display it automatically.</p>
+                  <label class="preview-upload-label" onclick="event.stopPropagation()">
+                    <span>Preview Local Movie Photo</span>
+                    <input type="file" accept="image/*" class="preview-upload-input" id="upload-first-movie" />
+                  </label>
+                </div>
+                <span class="zoom-hint" id="hint-first-movie">🎬 Tap for cinema view</span>
+              </div>
+            </div>
+
+            <p class="memory-caption">"It wasn't just a movie. It became a memory because I watched it with you. 🎬"</p>
+          </article>
+        </div>
+
+        <button id="btn-to-letter" class="romantic-btn" type="button">
+          <span>There's Something More... ❤️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: A SECRET LOVE LETTER 💌
+         ====================================================================== -->
+    <section id="page-letter" class="page-section" aria-labelledby="letter-heading">
+      <div class="letter-stage">
+        <div class="section-eyebrow">💌 Chapter Two</div>
+        <h2 id="letter-heading" class="section-title">A Secret Love Letter 💌</h2>
+
+        <!-- Step 1: Closed Envelope View -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <p class="envelope-heading">A Little Something From My Heart 💗</p>
+
+          <div class="envelope-scene" id="envelope-scene" role="button" tabindex="0" aria-label="Open your secret love letter">
+            <div class="envelope-body">
+              <div class="envelope-paper-slip">
+                <span>For Ammu 💗</span>
+              </div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-flap"></div>
+            </div>
+            <!-- Orchid Wax Seal -->
+            <div class="orchid-seal" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+                <ellipse cx="32" cy="18" rx="8" ry="13" fill="#FFF8FB" opacity="0.95"/>
+                <ellipse cx="18" cy="30" rx="13" ry="8" transform="rotate(-18 18 30)" fill="#FCE4EC"/>
+                <ellipse cx="46" cy="30" rx="13" ry="8" transform="rotate(18 46 30)" fill="#FCE4EC"/>
+                <ellipse cx="23" cy="45" rx="10" ry="7" transform="rotate(24 23 45)" fill="#F9D2E2"/>
+                <ellipse cx="41" cy="45" rx="10" ry="7" transform="rotate(-24 41 45)" fill="#F9D2E2"/>
+                <circle cx="32" cy="32" r="5.5" fill="#B84A7A"/>
+                <circle cx="32" cy="32" r="2.2" fill="#FFF8FB"/>
+              </svg>
+            </div>
+          </div>
+
+          <button id="btn-open-letter" class="romantic-btn" type="button">
+            <span>Open Your Letter</span>
+            <span aria-hidden="true">💌</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Opened Glowing Letter Paper (Exact Original Words Preserved Verbatim) -->
+        <div class="letter-paper-wrapper" id="letter-paper-wrapper">
+          <div class="letter-paper">
+            <div class="letter-top-ornament" aria-hidden="true">
+              <span class="ornament-line"></span>
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <ellipse cx="32" cy="18" rx="8" ry="13" fill="#F4B6CE"/>
+                <ellipse cx="18" cy="30" rx="13" ry="8" transform="rotate(-18 18 30)" fill="#F9CFE0"/>
+                <ellipse cx="46" cy="30" rx="13" ry="8" transform="rotate(18 46 30)" fill="#F9CFE0"/>
+                <ellipse cx="23" cy="45" rx="10" ry="7" transform="rotate(24 23 45)" fill="#E8C5D5"/>
+                <ellipse cx="41" cy="45" rx="10" ry="7" transform="rotate(-24 41 45)" fill="#E8C5D5"/>
+                <circle cx="32" cy="32" r="5" fill="#D96B98"/>
+              </svg>
+              <span class="ornament-line"></span>
+            </div>
+
+            <div class="letter-body">
+              <p>Ammu i know nuvvu shock lo vuntav,but inka late cheyydam naa valla kaadhu ,I just want to express what iam feeling about you .manam Kalisinapudu i never thought ilanti oka rooju vasthundhi ani ,I don't know asalu eppudu nenu neeku padipoyaanoo I have feelings for you .iam loving the every moment spending with you.to be honest nuvvu ee abbai tho matladina nenu full jealous tho sachipoothuvuntaa not only jealous I will be disappointed and I won't talk to any one at that time ,chaalaaa badhapadevaadni .mainly gujarath case lo i know that nuvvu appudu vaadni partner angle lo chudadaniki try chesav ani ,but naaku artham ayyedhi kaadhu why iam getting this much off jealous and I'm getting disappointed and room lo vunna andharitho dhooram ga vundevaadni ,vallu job tension valla anukunnaru,some times neetho matladalani msg cheyyalani fast ga work complete chesesi ,neeku msg chesevaadni em chesthunnav ani call ane word maathram raakudadhu ani chaala anukune vaadni inka call ani vachindha anthe iam done malli mood off ki vellipootha.naaku artham ayyedhi kaadhu why iam behaving like this ani.particularly there is one moment nenu msg chesa em chesthunnav ani nuvvu call ani reply ichav</p>
+
+              <p>Evaru ani adiga your reply is inkevaru ? ani pettav ,ante inka nenu evartho matladuthano neeku theleedhaaa ,adhi kuda cheppala annattu anipinchindhi ,inka neeku tata ani cheppesi bhadhapadthukurchunna appudu almost oka 2 hours varaku nenu em msg cheyyaledhu.infact nenu em pani chesthunna  Andhulo neeku nachina things ni vethukuthu vunta ,like thine food ina colours ina ,neeku gurthundhoo ledho naaku theleedhu oka rooju oka reel petta Andhulo context vachi he is in sleep he will get good morning msg ,ala msg vasthe chala baguntadhi ani aa reel lo vundhi .next day morning you messaged me good morning,neeku theleedhu aa time lo nenu entha happy gaaa feel ayyanooo mana kosam oka person vunnaru anna feel vachindhi.mundhu eppudanna temple ki vellinappudu just 10 sec lo haaarathi thesukoni vachesevaadni,but nuvvu parichayam ayyaka after some time manam close ayyaka when ever I went to temple wish koorukuntunnappudu 1st thought vachedhi nee gurinche nuvvu ifs officer ipovaali eppudu happy ga vundaali neeku kastaalu em raakudadhu</p>
+
+              <p>Nuvvu face chesthunna pain ina ee kastam ina naaku share chesey Devuda I can't see her like that ,inka memu eppudu kalisivundalani koorukune vaadni .naaku health baagoolenappudu that way you are there for me anedhi i never forget in my life ,nuvvu thidthunnav nanni appudu like chusukovali kadha health ni assalu pattinchukoovu ani ,but I was sooo soooo happy ,appudu maa amma gurthochindhi .I don't know why ,while typing at this point of time there are tears in my eyes.11:11 wish koorukundhi kuda nee gurinchee we should be together eppudu kalise vundali ani,some times appudu future lo mana bond ila ne vundaali ,enni godavalu vachina manam maathram thittukuntu kottukuntu kalise vundali anukunevaadni.prathisari naaku nee pakkane vundi ninni chusukovalani like nee health issues appudu inka nee periods times lo kaani i want to be with you and neeku kastam raakunda chusukovaalani .infact hug chesukoni nenunna neeku ani cheppalanipinchedhi .i want to take care of you like a kid chinna pilla ni chusukunnatu chusukovalani vundhi ,ammu tho manam aachi podham ,baaga aadukundham nachindhi konistha ani ela chaala saarlu cheppevaadni ,ammu chala alavaatu ipoindhi aa pilla cute cute maatalu inka konni chestalu.nenu Ela ipoya ante edharilo okkartho proper conversation lekapoina aa rooju antha mood off loone vundevaadni ,naku job vachina vishayam neeku cheppa i know how much happy you felt about me ,tharwatha nuvvu padukunnav appatiki nenu inka em matladale ammu tho ,aa pilla ne first congratulations for the job ani matladindhi aa point of time lo chaala ante chaalaa emotional ayya,antha endhuku ippudu kuda aa situation ni recall chesukuntunte emotional ayyi kallallo nunchi neellu aagatledhu.nee chat eppudu pin loo vuntundhi ,many times nee nunchi vache msg notification changes my mood ,nenu ee stress loo vunna vere ee frustration lo vunna aa notification chudagaane I will be relaxed and calm ,happy ga feel avtha.</p>
+
+              <p>there is one situation which is hitted me very hard ,appudu nenu kumbakonam nunchi intiki return lo vunna bus lo call matladam mana ending of the call lo you said inka ila maatladukovadam endhuku daily antha avasaram emundhi 4 days ki okasari matladudham annav.you said night calls 4 days ki okati ,normal time lo ok annav,but ina kaani i felt like you are avoiding me .assalu nenu aa thought kuda thesukoleka poyaa ante some day complete ga avoid chesesthundha??? Ila evevoo thoughts vachaii ,naa valla assalu kaaledhuu bus lo chaala edchaaa call tharwatha ,next day morning railway station lo edchaa train lo kuda eduathune vunna .inka intlo maa amma vundhi control chesukundham anukunna naa valla avvatledhu ,amma mundhu edchale but nanni chusi job tension valla ila vunna anukoni maa frnd ki phone chesi adigindhi emaindhi veediki ila vunnadu job tensions vallana ani? Inka maa frnd jobs ni ala em tension thesukodu ,journey valla ala vunintadu ani cheppadu ,inka naa valla avvaka intlo, gudi ki vella akkada kuda edusthu kurchunna oka muula.ala 3-4 days nenu alane vunna edusthuu ,I think that is the point where I realised naaku nee meedha feelings vunnai theleekundane love chesesthunna ani.tharwatha nuvvu inka ila vadhu matladukundham annav .appudu naaku koncham relief vachindhi .</p>
+
+              <p>but konni  thoughts vachevi like asalu nenu neeku worth eena ?? Ante mana journey lo nenu chaalaaa saarlu hurt chesa chaala bhadhapetta edipinchaaa,I don't want you to hurt,nene hurt chesesthanemo naa behaviour valla ani chala think chesaa inka vunna bond ni disturnb chesukuntaana ,inka you deserve some more better emo ani but ee thinking valla malli  dhooram avthav emo ani edchese vaadni ,oka rooju afternoon you said nuvvu okarini love chesthunnav you want to propose ani ee single naa valla kaavatledhu ani ,neeku theleedhu aa time lo how iam ani literally naaa heartbeat perigipoindhi aa bhayam tho enti Nijama idhantha nuvvu evarko propose chesthunnava seriously ani,naa heartbeat naaku vinipinchadam start ayyindhi,some kind of suffocation la feel ayya ,chala bhaadhapadda, nuvvu paiga  aadiki pette msg 1st neeku pedtha Ela vundho cheppamannav ,aa tension lo nenu complete ga kuda chadhavaledhu aa msg malli chusthe jimin ki pettav ,appudu 2-3 min phone pakkana padesaa ,malli jimin kani thelisaka kind off relief ayya.inka eppudu nuvvu nanni avoid chesthunnav anipinchina full mood off vellipoi edchese vaadni ,naaku antha easy ga raadhu edupu but nee vishayam lo endhuko theleedhu i couldn't control,chaala attach ipoya emotionally neeku,but inka some time tharwatha if she deserves a better person then I want to became like that better person ,in any situations I don't want to loose  you ani fix ayya .like mana letters raasukunnappudu prathisari while reading those letters I feel like hugging you emotionally,manam Kalisi time spend chesinattu ,Kalisi temples ki velthunnattu,chaalaa kaburlu cheppukunnattu ,we are spending time in rain ,ila chaalaa saarlu anukunna .nenu Ippudu cheppe vishayam neeku koncham over ga anipisthundhi emo naaku theleedhu aa kind off realisation tharwatha gudi ki vellina prathisari with peace of mind vere ee extra thoughts lekunda naaku em kavaloo exactly</p>
+
+              <p>Korukune vaadni that manaki pelli avvalani.</p>
+
+              <p>I know edhi koncham over ga anipinchindachu neeku but that is what I felt.</p>
+
+              <p>Ninni chaalaa miss avtha chudali direct ga anipisthadhi ,nuvvemo video call vadhu antav,stories lo chustha story ni pause chesi alane chustha ,chusi murisipootha,multiple times endhuku chudanu ante neeku thelisipothadhi ,appudu mundhu nuvve cheppav nenu enni times story ni chusa and eppudu eppudu chusa ani ,malli neeku doubt vasthademo anna bhayam okati.so highlights lo chustha ,aa blue colour dress lo vunna pic lo entha baaguntavoo thelusaa.nenu neeku recent ga cheppa ,but naaku mundhu nunche nachindhi aa pic aa blue dress inka oka chinna bottu sticker chaalaa ante chaala cute ga vuntav.konni saarlu mana call conversations lo nuvvu heartfull gaa navvuthuvuntaav,aa time lo nenu nuvvu em chepthunnavo kuda Naa burra ki ekkadhu just nee navvu ni vintu feel avthu alane vundipootha.nuvvu em chesina I used to enjoy those things konni saarlu thidthav,aluguthav ledha nene chiraaku theppisthaa.manam enni saarlu godava padda I don't know why nenu assalu vadhalalenu ninni  .I want to be with you and beside you in any situation adhi happiness ayyina ,bhadha ayyina ,kastam ayyina any thing and I want to take care of you in all situations.inka December lo nuvvu court ki eppudaithe velthavo i thought to come to tanuku that day .i know how much you will goo through that day ,kalavadaniki kaadhu ,iam there for you ani cheppadaniki but aa rooje naaku interview padindhi ,i felt sooo bad about my self aa rooju nee pakkana  lenu ani.eppudu nee gurinche edhoka aalochana em chesthuvuntunnavo ,</p>
+
+              <p>Monna Mee pinni vaallu vacharu matladadam kudharadhu ante neeku istam ina hindi  songs vintu nee presence ni feel ayya .</p>
+
+              <p>Nenu ammu ithe rooju aachi poi bike lo ice cream thintamm .nenu apadham chepthunna ani naaku thelusu aa rooju nee streak break avthundhi fail ani,nenu one side love chesthunna ani cheppav but aaa one side love chesthundhi ninneee.... Literally nenu naa manasulo anukunna maata one side love chesthunna dhi ninnee...  ani,neeku Ela cheppalo artham ayyedhi kaadhu naaku ,nuvvemo nenu evaroo vere ammai ni love chesthunna ani  but nee daggara cheppatle anukuntunnav ,nenu love chesthunnadhi ninne ani ela cheppanu appudu???? .asalu nuvvu ela kanipettavo naaku assalu artham kaatledhu.i want to spend every moment with you ,nuvvu naatho vunte i can achieve the things what I want anna oka confidence ichav,naa life lo jarigina prathi moment neetho share chesukovalani,neeku nachina things ni nenu cheyyalani ,it's like naa happiness ni neelo vethukuntunna ,nuvvu happy ga vunte nenu happy ga vunnatte ,if you are sad then neelo vunna aa sadness ni bhayatiki theyadaniki try chestha,the thing finally what I want is you should be happy always anthe.</p>
+
+              <p>i don't want to force you Cheppu Ippude ani ala assalu ananu .neeku eppudu ithe cheppali anipisthe appude Cheppu I decision may be anything whether yes or no ,i completely accept your decision and I respect that because final ga naaku kavalsindhi nuvvu happy ga vundadam .if you think iam not the right person to you .I will change the things in me which makes me perfect to you and inka em chesina I can't accept you and alanti feeling raadhu ante nenu neeku bhaaranga vundanu .aa situation lo I will accept the reality and I will be in my limits but I will be waiting for you .Ippudu endhuku Ela love lo paddav ante I don't have any answers,I don't know the reasons I felt anthe.elago best friends ee kadha so fast ga Cheppu ani ala em ananu take time because it's about you and your life,you are more important to me .</p>
+
+              <p>I will be waiting for your response, response edhaina in any situations iam always there for you nenu vuntaanu ,I think love ante nenu neetho vundagalanu ani nenu anukovadam kaadhu nuvvu naatho safe ga happy ga vundagalavu anna nammakam neeku ravaali i mean nenu ala vundali .you are the best unplanned thing happened in my life ,I want to spend my whole life with you ,I will take care of you and protect you.and finally I love youu ammu♥️</p>
+            </div>
+
+            <div class="letter-bottom-ornament" aria-hidden="true">
+              <span style="font-size:1.3rem;">🌸 💗 🌸</span>
+            </div>
+          </div>
+
+          <button id="btn-to-proposal" class="romantic-btn" type="button">
+            <span>One Last Thing... ❤️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: THE FINAL PROPOSAL 💍
+         ====================================================================== -->
+    <section id="page-proposal" class="page-section" aria-labelledby="proposal-heading">
+      <div class="proposal-stage">
+        <div class="section-eyebrow">💍 Forever Starts Here</div>
+
+        <!-- Custom Romantic Proposal Illustration (Boy kneeling offering orchid bouquet to Girl) -->
+        <div class="proposal-scene-card">
+          <svg class="proposal-svg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Romantic illustration of a boy kneeling on one knee offering a bouquet of orchids to a girl under a glowing pink sky with floating hearts and orchid petals">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF5F9"/>
+                <stop offset="48%" stop-color="#FCE4EC"/>
+                <stop offset="100%" stop-color="#F2B4CD"/>
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                <stop offset="35%" stop-color="#FFE6F0" stop-opacity="0.72"/>
+                <stop offset="72%" stop-color="#F4B6CE" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#F4B6CE" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EBB7CE"/>
+                <stop offset="100%" stop-color="#D596B3"/>
+              </linearGradient>
+              <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D799B6"/>
+                <stop offset="100%" stop-color="#8F637E"/>
+              </linearGradient>
+              <linearGradient id="boyCoat" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6A485E"/>
+                <stop offset="100%" stop-color="#4A2D40"/>
+              </linearGradient>
+              <linearGradient id="girlDress" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF8FB"/>
+                <stop offset="45%" stop-color="#F9D1E2"/>
+                <stop offset="100%" stop-color="#E496B8"/>
+              </linearGradient>
+              <linearGradient id="bouquetWrap" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF8FB"/>
+                <stop offset="100%" stop-color="#F1C3D8"/>
+              </linearGradient>
+              <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="8"/>
+              </filter>
+              <filter id="heartGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Dreamy Sky & Magical Halo -->
+            <rect width="900" height="500" fill="url(#skyGrad)"/>
+            <circle class="svg-glow-pulse" cx="450" cy="220" r="245" fill="url(#moonGlow)"/>
+            <circle cx="450" cy="205" r="108" fill="#FFFDFD" opacity="0.62" filter="url(#softBlur)"/>
+
+            <!-- Delicate Starlight & Glowing Fireflies -->
+            <g fill="#FFF8FB">
+              <circle cx="135" cy="90" r="2.6" opacity="0.9"/>
+              <circle cx="215" cy="64" r="1.8" opacity="0.8"/>
+              <circle cx="315" cy="82" r="2.2" opacity="0.85"/>
+              <circle cx="585" cy="76" r="2.5" opacity="0.9"/>
+              <circle cx="690" cy="62" r="1.8" opacity="0.8"/>
+              <circle cx="770" cy="108" r="2.6" opacity="0.85"/>
+              <circle cx="255" cy="165" r="3.2" opacity="0.75" filter="url(#heartGlow)"/>
+              <circle cx="645" cy="155" r="3.2" opacity="0.75" filter="url(#heartGlow)"/>
+              <circle cx="445" cy="110" r="2.4" opacity="0.9"/>
+              <circle cx="495" cy="240" r="2.8" opacity="0.8" filter="url(#heartGlow)"/>
+            </g>
+
+            <!-- Soft Floral Orchid Arch Framing the Couple -->
+            <path d="M135 450 C140 165, 290 68, 450 68 C610 68, 760 165, 765 450" stroke="#E5A5C2" stroke-width="5" fill="none" opacity="0.65"/>
+            <path d="M150 450 C158 182, 298 84, 450 84 C602 84, 742 182, 750 450" stroke="#FFF8FB" stroke-width="2" stroke-dasharray="6 9" fill="none" opacity="0.7"/>
+
+            <!-- Arch Orchid Clusters -->
+            <g opacity="0.92">
+              <!-- Top Left Cluster -->
+              <g transform="translate(215 150) scale(0.75)">
+                <ellipse cx="0" cy="-16" rx="9" ry="15" fill="#FFF8FB"/>
+                <ellipse cx="-16" cy="-2" rx="15" ry="9" transform="rotate(-18 -16 -2)" fill="#F9CFE0"/>
+                <ellipse cx="16" cy="-2" rx="15" ry="9" transform="rotate(18 16 -2)" fill="#F9CFE0"/>
+                <ellipse cx="-10" cy="14" rx="11" ry="8" transform="rotate(20 -10 14)" fill="#F4B6CE"/>
+                <ellipse cx="10" cy="14" rx="11" ry="8" transform="rotate(-20 10 14)" fill="#F4B6CE"/>
+                <circle cx="0" cy="0" r="5" fill="#D96B98"/>
+              </g>
+              <!-- Top Center Cluster -->
+              <g transform="translate(450 72) scale(0.85)">
+                <ellipse cx="0" cy="-16" rx="9" ry="15" fill="#FFF8FB"/>
+                <ellipse cx="-16" cy="-2" rx="15" ry="9" transform="rotate(-18 -16 -2)" fill="#F4B6CE"/>
+                <ellipse cx="16" cy="-2" rx="15" ry="9" transform="rotate(18 16 -2)" fill="#F4B6CE"/>
+                <ellipse cx="-10" cy="14" rx="11" ry="8" transform="rotate(20 -10 14)" fill="#FCE4EC"/>
+                <ellipse cx="10" cy="14" rx="11" ry="8" transform="rotate(-20 10 14)" fill="#FCE4EC"/>
+                <circle cx="0" cy="0" r="5.5" fill="#C95B8A"/>
+              </g>
+              <!-- Top Right Cluster -->
+              <g transform="translate(685 150) scale(0.75)">
+                <ellipse cx="0" cy="-16" rx="9" ry="15" fill="#FFF8FB"/>
+                <ellipse cx="-16" cy="-2" rx="15" ry="9" transform="rotate(-18 -16 -2)" fill="#F9CFE0"/>
+                <ellipse cx="16" cy="-2" rx="15" ry="9" transform="rotate(18 16 -2)" fill="#F9CFE0"/>
+                <ellipse cx="-10" cy="14" rx="11" ry="8" transform="rotate(20 -10 14)" fill="#F4B6CE"/>
+                <ellipse cx="10" cy="14" rx="11" ry="8" transform="rotate(-20 10 14)" fill="#F4B6CE"/>
+                <circle cx="0" cy="0" r="5" fill="#D96B98"/>
+              </g>
+            </g>
+
+            <!-- Soft Distant Hills & Romantic Meadow -->
+            <path d="M0 415 Q230 355 460 398 T900 385 L900 500 L0 500 Z" fill="url(#hillBack)" opacity="0.62"/>
+            <path d="M0 432 Q450 382 900 430 L900 500 L0 500 Z" fill="url(#groundGrad)"/>
+            <!-- Soft Spotlight Under Couple -->
+            <ellipse cx="455" cy="436" rx="205" ry="26" fill="#FCE4EC" opacity="0.48" filter="url(#softBlur)"/>
+
+            <!-- ================================================================
+                 THE BOY KNEELING ON ONE KNEE (LEFT-CENTER)
+                 ================================================================ -->
+            <g id="boy-kneeling">
+              <!-- Ground Shadow -->
+              <ellipse cx="352" cy="436" rx="68" ry="12" fill="#4A2B3E" opacity="0.28"/>
+
+              <!-- Back Kneeling Leg (Right Knee Resting on Ground) -->
+              <path d="M332 372 L306 418 L272 426 L278 438 L322 434 L348 386 Z" fill="#422738"/>
+              <!-- Back Shoe -->
+              <ellipse cx="268" cy="432" rx="14" ry="7" fill="#321C2A"/>
+
+              <!-- Front Bent Leg (Left Foot Planted) -->
+              <path d="M352 365 L398 378 L404 428 L384 430 L378 394 L336 385 Z" fill="#523346"/>
+              <!-- Front Shoe -->
+              <path d="M383 426 L416 426 C423 426 424 436 414 437 L382 437 Z" fill="#321C2A"/>
+
+              <!-- Torso / Romantic Jacket -->
+              <path d="M326 286 C322 318 320 352 328 378 L368 378 C372 346 372 314 366 286 C355 276 336 276 326 286 Z" fill="url(#boyCoat)"/>
+              <!-- Soft Shirt Collar Highlight -->
+              <path d="M342 280 L356 282 L352 302 Z" fill="#FFF8FB" opacity="0.9"/>
+
+              <!-- Neck & Head Looking Up Lovingly at Her -->
+              <path d="M343 263 L356 263 L356 283 L342 283 Z" fill="#F2C8B8"/>
+              <circle cx="354" cy="245" r="22" fill="#F4CEBE"/>
+              <!-- Soft Hair -->
+              <path d="M332 246 C330 225 347 215 366 221 C377 225 379 235 375 243 C369 234 358 232 349 236 C342 239 338 248 338 256 C333 254 332 250 332 246 Z" fill="#3E2334"/>
+              <!-- Gentle Smile Profile -->
+              <path d="M368 251 Q372 254 374 251" stroke="#8F556B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+
+              <!-- Extended Arms Offering the Bouquet of Orchids -->
+              <path d="M352 296 C378 302 405 298 430 286 L436 299 C408 313 376 318 346 312 Z" fill="#5D3C51"/>
+              <path d="M356 306 C382 314 408 310 434 294 L438 304 C411 321 382 326 352 318 Z" fill="#4E3042"/>
+              <!-- Hands Holding Bouquet -->
+              <circle cx="436" cy="294" r="8" fill="#F4CEBE"/>
+            </g>
+
+            <!-- ================================================================
+                 GLOWING BOUQUET OF ORCHIDS (CENTERPIECE BETWEEN THEM)
+                 ================================================================ -->
+            <g id="orchid-bouquet" transform="translate(446 278) rotate(12)">
+              <!-- Luminous Aura Around Bouquet -->
+              <circle class="svg-glow-pulse" cx="12" cy="-22" r="56" fill="#FFF8FB" opacity="0.58" filter="url(#softBlur)"/>
+              <!-- Bouquet Wrapping Paper -->
+              <path d="M-12 18 L-28 -20 L34 -22 L8 22 Z" fill="url(#bouquetWrap)" stroke="#E5A2C0" stroke-width="1.5"/>
+              <!-- Silk Ribbon Bow -->
+              <path d="M-7 10 Q4 16 14 10" stroke="#D96B98" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M3 13 L-4 28 M5 13 L13 27" stroke="#D96B98" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Foliage Stems -->
+              <path d="M-2 -12 C-12 -32 -22 -42 -26 -54 M4 -12 C6 -34 12 -46 20 -58 M10 -10 C22 -28 32 -36 40 -44" stroke="#8A9E84" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+              <!-- Orchid Blossom 1 (Center Top) -->
+              <g transform="translate(8 -44) scale(0.75)">
+                <ellipse cx="0" cy="-15" rx="9" ry="14" fill="#FFF8FB"/>
+                <ellipse cx="-15" cy="-2" rx="14" ry="9" transform="rotate(-15 -15 -2)" fill="#F9CFE0"/>
+                <ellipse cx="15" cy="-2" rx="14" ry="9" transform="rotate(15 15 -2)" fill="#F9CFE0"/>
+                <ellipse cx="-9" cy="13" rx="10" ry="7" transform="rotate(20 -9 13)" fill="#F4B6CE"/>
+                <ellipse cx="9" cy="13" rx="10" ry="7" transform="rotate(-20 9 13)" fill="#F4B6CE"/>
+                <circle cx="0" cy="0" r="5.5" fill="#D96B98"/>
+                <circle cx="0" cy="0" r="2.2" fill="#FFF8FB"/>
+              </g>
+              <!-- Orchid Blossom 2 (Left) -->
+              <g transform="translate(-18 -30) scale(0.68)">
+                <ellipse cx="0" cy="-15" rx="9" ry="14" fill="#FCE4EC"/>
+                <ellipse cx="-15" cy="-2" rx="14" ry="9" transform="rotate(-15 -15 -2)" fill="#F4B6CE"/>
+                <ellipse cx="15" cy="-2" rx="14" ry="9" transform="rotate(15 15 -2)" fill="#F4B6CE"/>
+                <ellipse cx="-9" cy="13" rx="10" ry="7" transform="rotate(20 -9 13)" fill="#FFF8FB"/>
+                <ellipse cx="9" cy="13" rx="10" ry="7" transform="rotate(-20 9 13)" fill="#FFF8FB"/>
+                <circle cx="0" cy="0" r="5" fill="#C95B8A"/>
+              </g>
+              <!-- Orchid Blossom 3 (Right) -->
+              <g transform="translate(28 -28) scale(0.68)">
+                <ellipse cx="0" cy="-15" rx="9" ry="14" fill="#FFF8FB"/>
+                <ellipse cx="-15" cy="-2" rx="14" ry="9" transform="rotate(-15 -15 -2)" fill="#F7C7DC"/>
+                <ellipse cx="15" cy="-2" rx="14" ry="9" transform="rotate(15 15 -2)" fill="#F7C7DC"/>
+                <ellipse cx="-9" cy="13" rx="10" ry="7" transform="rotate(20 -9 13)" fill="#F4B6CE"/>
+                <ellipse cx="9" cy="13" rx="10" ry="7" transform="rotate(-20 9 13)" fill="#F4B6CE"/>
+                <circle cx="0" cy="0" r="5" fill="#D96B98"/>
+              </g>
+              <!-- Orchid Blossom 4 (Lower Center) -->
+              <g transform="translate(4 -18) scale(0.62)">
+                <ellipse cx="0" cy="-14" rx="8" ry="13" fill="#FFF8FB"/>
+                <ellipse cx="-14" cy="-2" rx="13" ry="8" fill="#F4B6CE"/>
+                <ellipse cx="14" cy="-2" rx="13" ry="8" fill="#F4B6CE"/>
+                <circle cx="0" cy="0" r="4.5" fill="#B84A7A"/>
+              </g>
+            </g>
+
+            <!-- ================================================================
+                 THE GIRL STANDING IN FRONT OF HIM (RIGHT-CENTER)
+                 ================================================================ -->
+            <g id="girl-standing">
+              <!-- Ground Shadow -->
+              <ellipse cx="556" cy="436" rx="54" ry="11" fill="#4A2B3E" opacity="0.26"/>
+
+              <!-- Flowing Long Hair Behind Shoulders -->
+              <path d="M548 190 C576 190 594 218 594 260 C594 290 606 312 595 332 C582 324 574 306 568 286 Z" fill="#3E2334"/>
+
+              <!-- Feet / Shoes -->
+              <ellipse cx="542" cy="434" rx="12" ry="6" fill="#765268"/>
+              <ellipse cx="566" cy="434" rx="12" ry="6" fill="#765268"/>
+
+              <!-- Flowing Romantic Blush-Pink Dress -->
+              <path d="M535 270 C542 260 564 260 570 272 L578 308 C596 348 614 392 618 428 C584 436 530 436 502 426 C512 388 522 346 530 308 Z" fill="url(#girlDress)" stroke="#FFF8FB" stroke-width="1.5"/>
+              <!-- Soft Dress Shimmer Folds -->
+              <path d="M546 312 C540 355 534 396 528 428 M560 312 C568 355 578 394 588 428" stroke="#FFFFFF" stroke-width="1.6" opacity="0.55" fill="none"/>
+              <!-- Waist Ribbon -->
+              <path d="M530 306 Q552 314 577 306" stroke="#D96B98" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+              <!-- Neck & Head Gently Tilted Toward Him -->
+              <path d="M542 238 L556 238 L557 264 L541 264 Z" fill="#F5CFC0"/>
+              <circle cx="546" cy="218" r="21" fill="#F7D4C5"/>
+              <!-- Hair Top & Framing Strand -->
+              <path d="M525 214 C527 192 552 184 568 196 C576 204 576 222 570 234 C564 219 558 208 544 206 C535 205 529 210 525 214 Z" fill="#3E2334"/>
+              <!-- Tiny Cute Bottu / Bindi Accent -->
+              <circle cx="531" cy="215" r="1.6" fill="#8C375E"/>
+              <!-- Soft Happy Smile -->
+              <path d="M528 225 Q532 228 536 225" stroke="#9B5670" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Hands Raised Gently Near Her Heart in Touched Surprise -->
+              <path d="M536 276 C520 286 516 296 524 304 L538 294" fill="none" stroke="#F5CFC0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M562 278 C544 294 528 298 518 286" fill="none" stroke="#F7D4C5" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="517" cy="284" r="6.5" fill="#F7D4C5"/>
+            </g>
+
+            <!-- Glowing Floating Pink Hearts Around Them -->
+            <g filter="url(#heartGlow)">
+              <path class="svg-heart-bob" d="M452 170 C452 161 439 156 434 164 C429 156 416 161 416 170 C416 181 434 191 434 191 C434 191 452 181 452 170 Z" fill="#E87AA9" opacity="0.9"/>
+              <path class="svg-heart-bob-2" d="M306 204 C306 198 297 194 293 200 C289 194 280 198 280 204 C280 212 293 219 293 219 C293 219 306 212 306 204 Z" fill="#F49CC2" opacity="0.85"/>
+              <path class="svg-heart-bob" d="M626 196 C626 190 617 186 613 192 C609 186 600 190 600 196 C600 204 613 211 613 211 C613 211 626 204 626 196 Z" fill="#F49CC2" opacity="0.88"/>
+              <path class="svg-heart-bob-2" d="M482 130 C482 125 475 122 472 127 C469 122 462 125 462 130 C462 136 472 142 472 142 C472 142 482 136 482 130 Z" fill="#FFF8FB" opacity="0.9"/>
+            </g>
+
+            <!-- Drifting Orchid Petals in the Scene -->
+            <g opacity="0.85">
+              <ellipse cx="264" cy="285" rx="9" ry="5" transform="rotate(-32 264 285)" fill="#FFF8FB"/>
+              <ellipse cx="640" cy="276" rx="10" ry="5" transform="rotate(28 640 276)" fill="#F9CFE0"/>
+              <ellipse cx="385" cy="148" rx="8" ry="4.5" transform="rotate(18 385 148)" fill="#F4B6CE"/>
+              <ellipse cx="520" cy="158" rx="8" ry="4.5" transform="rotate(-24 520 158)" fill="#FFF8FB"/>
+              <ellipse cx="195" cy="378" rx="9" ry="5" transform="rotate(40 195 378)" fill="#FCE4EC"/>
+              <ellipse cx="715" cy="368" rx="9" ry="5" transform="rotate(-35 715 368)" fill="#FCE4EC"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Proposal Interactive Box -->
+        <div class="proposal-content-box">
+          <!-- Default Proposal Question View -->
+          <div id="proposal-ask-view" class="proposal-view active">
+            <p class="proposal-lead">
+              I don't just want to remember our firsts.<br />
+              I want to create all our nexts with you.
+            </p>
+            <h2 id="proposal-heading" class="proposal-question">Will you be mine? ❤️</h2>
+
+            <!-- Exactly Two Equally Polished Response Buttons -->
+            <div class="proposal-actions">
+              <button id="btn-proposal-yes" class="romantic-btn proposal-choice-btn" type="button">
+                <span>YES! ❤️</span>
+              </button>
+              <button id="btn-proposal-time" class="romantic-btn secondary-btn proposal-choice-btn" type="button">
+                <span>I NEED SOME TIME 💗</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- YES Celebration View -->
+          <div id="proposal-yes-view" class="proposal-view" aria-live="polite">
+            <div style="font-size:2.4rem; margin-bottom:10px;">💖🌸✨</div>
+            <h3 class="celebration-title">You just made my world a little more beautiful. ❤️</h3>
+            <p class="celebration-sub">And this is where our beautiful journey begins.</p>
+            <button id="btn-replay-celebration" class="romantic-btn secondary-btn" type="button">
+              <span>Celebrate Again ✨</span>
+            </button>
+          </div>
+
+          <!-- Respectful "I Need Some Time" View -->
+          <div id="proposal-time-view" class="proposal-view" aria-live="polite">
+            <div style="font-size:2rem; margin-bottom:14px;">🌸💗</div>
+            <p class="respectful-message">
+              Take all the time you need. Your feelings matter to me, and I'll respect your decision. ❤️
+            </p>
+            <button id="btn-back-proposal" class="romantic-btn secondary-btn" type="button">
+              <span>Back to the Proposal</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       IMAGE LIGHTBOX MODAL (FOR MEMORY 1 & MEMORY 4)
+       ======================================================================== -->
+  <div id="image-lightbox" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button id="lightbox-close" class="modal-close-btn" type="button" aria-label="Close image preview">×</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <h3 id="lightbox-title" class="modal-title"></h3>
+      <div id="lightbox-meta" class="modal-meta"></div>
+      <p id="lightbox-caption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIRST CALL INTERACTIVE MODAL (FOR MEMORY 2)
+       ======================================================================== -->
+  <div id="call-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="call-modal-title" aria-hidden="true">
+    <div class="modal-dialog call-modal-dialog">
+      <button id="call-modal-close" class="modal-close-btn" type="button" aria-label="Close first call memory">×</button>
+      <div class="phone-glow-ring" style="margin-bottom:24px;" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFF8FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <h3 id="call-modal-title" class="modal-title">Our First Call 📞</h3>
+      <div class="modal-meta">October 3rd • 8:33 PM</div>
+      <div class="voice-waves" style="margin:14px 0 18px;" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="modal-caption">"The first time I heard your voice. A moment I'll always remember."</p>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       SCRIPT.JS — OUR LITTLE UNIVERSE ❤️
+       Navigation, Ambient Animations, Lightbox, Custom Audio Player,
+       Envelope Reveal, and Proposal Celebration
+       ========================================================================== */
+
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ----------------------------------------------------------------------
+         1. PAGE NAVIGATION & SMOOTH TRANSITIONS
+         ---------------------------------------------------------------------- */
+      const pageOrder = ['page-welcome', 'page-memories', 'page-letter', 'page-proposal'];
+      let currentPageId = 'page-welcome';
+
+      const navBackBtn = document.getElementById('nav-back-btn');
+      const pageDots = Array.from(document.querySelectorAll('.page-dot'));
+
+      function navigateTo(targetId) {
+        if (!pageOrder.includes(targetId) || targetId === currentPageId) return;
+
+        const outgoing = document.getElementById(currentPageId);
+        const incoming = document.getElementById(targetId);
+        if (!outgoing || !incoming) return;
+
+        // Fade out current page
+        outgoing.classList.remove('visible');
+
+        window.setTimeout(() => {
+          outgoing.classList.remove('active');
+          incoming.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+
+          // Trigger entrance transition on next frame
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              incoming.classList.add('visible');
+            });
+          });
+
+          currentPageId = targetId;
+          updateNavUI();
+        }, prefersReducedMotion ? 10 : 320);
+      }
+
+      function updateNavUI() {
+        const idx = pageOrder.indexOf(currentPageId);
+        navBackBtn.classList.toggle('is-hidden', idx <= 0);
+
+        pageDots.forEach((dot) => {
+          dot.classList.toggle('active', dot.dataset.target === currentPageId);
+        });
+      }
+
+      // Main flow buttons
+      document.getElementById('btn-open-heart').addEventListener('click', () => navigateTo('page-memories'));
+      document.getElementById('btn-to-letter').addEventListener('click', () => navigateTo('page-letter'));
+      document.getElementById('btn-to-proposal').addEventListener('click', () => navigateTo('page-proposal'));
+
+      // Back button & progress dots
+      navBackBtn.addEventListener('click', () => {
+        const idx = pageOrder.indexOf(currentPageId);
+        if (idx > 0) navigateTo(pageOrder[idx - 1]);
+      });
+
+      pageDots.forEach((dot) => {
+        dot.addEventListener('click', () => navigateTo(dot.dataset.target));
+      });
+
+      /* ----------------------------------------------------------------------
+         2. AMBIENT FLOATING HEARTS, ORCHIDS & FALLING PETALS
+         ---------------------------------------------------------------------- */
+      const particleLayer = document.getElementById('floating-particles');
+
+      function createSparkles() {
+        if (prefersReducedMotion) return;
+        const count = window.innerWidth < 600 ? 14 : 24;
+        for (let i = 0; i < count; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'glow-sparkle';
+          const size = 4 + Math.random() * 6;
+          sp.style.width = `${size}px`;
+          sp.style.height = `${size}px`;
+          sp.style.left = `${Math.random() * 100}%`;
+          sp.style.top = `${Math.random() * 100}%`;
+          sp.style.animationDuration = `${3 + Math.random() * 4}s`;
+          sp.style.animationDelay = `${Math.random() * 4}s`;
+          particleLayer.appendChild(sp);
+        }
+      }
+
+      function spawnFloatingHeart() {
+        if (prefersReducedMotion || document.hidden) return;
+        const el = document.createElement('div');
+        el.className = 'float-heart';
+        const size = 14 + Math.random() * 14;
+        const colors = ['#F4B6CE', '#E88FB4', '#F8D1E2', '#D96B98'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+        el.style.setProperty('--spin', `${(Math.random() - 0.5) * 40}deg`);
+        const duration = 9 + Math.random() * 7;
+        el.style.animationDuration = `${duration}s`;
+
+        particleLayer.appendChild(el);
+        window.setTimeout(() => el.remove(), duration * 1000);
+      }
+
+      function spawnOrchidPetal() {
+        if (prefersReducedMotion || document.hidden) return;
+        const el = document.createElement('div');
+        el.className = 'fall-petal';
+        const size = 18 + Math.random() * 14;
+        const fills = ['#FFF2F7', '#F9CFE0', '#F4B6CE', '#E8C5D5'];
+        const fill = fills[Math.floor(Math.random() * fills.length)];
+
+        el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><path d="M16 3 C23 8 27 17 21 25 C17 29 12 28 9 23 C5 16 9 8 16 3 Z" fill="${fill}"/><path d="M16 7 C17 14 16 21 14 26" stroke="#D96B98" stroke-width="0.9" opacity="0.45"/></svg>`;
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 140}px`);
+        el.style.setProperty('--spin', `${140 + Math.random() * 240}deg`);
+        const duration = 10 + Math.random() * 7;
+        el.style.animationDuration = `${duration}s`;
+
+        particleLayer.appendChild(el);
+        window.setTimeout(() => el.remove(), duration * 1000);
+      }
+
+      createSparkles();
+      if (!prefersReducedMotion) {
+        window.setInterval(spawnFloatingHeart, 1650);
+        window.setInterval(spawnOrchidPetal, 2100);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. MEMORY CARDS: IMAGE LIGHTBOX, ASSET FALLBACKS & CALL MODAL
+         ---------------------------------------------------------------------- */
+      const lightbox = document.getElementById('image-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxMeta = document.getElementById('lightbox-meta');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, title, meta, caption) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        lightboxTitle.textContent = title;
+        lightboxMeta.textContent = meta;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Asset error handling & optional local preview uploader (for testing inside preview before placing files in assets/)
+      function setupImageMemory({ imgId, fallbackId, hintId, uploadId, triggerId, candidatePaths, title, meta, caption }) {
+        const img = document.getElementById(imgId);
+        const fallback = document.getElementById(fallbackId);
+        const hint = document.getElementById(hintId);
+        const upload = document.getElementById(uploadId);
+        const trigger = document.getElementById(triggerId);
+
+        let imageAvailable = false;
+        let candidateIndex = 0;
+        let usingManualUpload = false;
+
+        function showFallback() {
+          imageAvailable = false;
+          img.style.display = 'none';
+          hint.style.display = 'none';
+          fallback.classList.add('show');
+        }
+
+        function showImage() {
+          imageAvailable = true;
+          img.style.display = 'block';
+          hint.style.display = 'inline-flex';
+          fallback.classList.remove('show');
+        }
+
+        function handleImgError() {
+          // Automatically try alternative folder/extension/filename matches before showing fallback
+          if (!usingManualUpload && Array.isArray(candidatePaths) && candidateIndex < candidatePaths.length) {
+            const nextPath = candidatePaths[candidateIndex++];
+            img.src = encodeURI(nextPath);
+            return;
+          }
+          showFallback();
+        }
+
+        img.addEventListener('error', handleImgError);
+        img.addEventListener('load', () => {
+          if (img.naturalWidth > 0) {
+            showImage();
+          } else {
+            handleImgError();
+          }
+        });
+
+        // Handle case where the image already finished loading/failing before this script ran
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            showImage();
+          } else {
+            handleImgError();
+          }
+        }
+
+        // Prevent input clicks from bubbling up to the card trigger
+        upload.addEventListener('click', (e) => e.stopPropagation());
+
+        upload.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          usingManualUpload = true;
+          try {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              if (ev.target && ev.target.result) {
+                img.style.display = 'block';
+                img.src = ev.target.result;
+                showImage();
+              }
+            };
+            reader.onerror = () => {
+              img.style.display = 'block';
+              img.src = URL.createObjectURL(file);
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            console.error('Could not preview selected image:', err);
+          } finally {
+            upload.value = '';
+          }
+        });
+
+        const handleOpen = () => {
+          if (imageAvailable && img.src) {
+            openLightbox(img.src, title, meta, caption);
+          } else {
+            upload.click();
+          }
+        };
+
+        trigger.addEventListener('click', handleOpen);
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpen();
+          }
+        });
+      }
+
+      setupImageMemory({
+        imgId: 'img-first-meeting',
+        fallbackId: 'fallback-first-meeting',
+        hintId: 'hint-first-meeting',
+        uploadId: 'upload-first-meeting',
+        triggerId: 'trigger-first-meeting',
+        candidatePaths: [
+          'first_meet.jpeg',
+          'assets/first_meet.jpg',
+          'first_meet.jpg',
+          'assets/first_meet.png',
+          'first_meet.png',
+          'assets/first-message.png',
+          'first-message.png',
+          'assets/first-message.jpeg',
+          'first-message.jpeg',
+          'assets/first-message.jpg',
+          'first-message.jpg',
+          'assets/first_meet.jpeg.jpeg',
+          'first_meet.jpeg.jpeg'
+        ],
+        title: 'Our First Online Meeting 💬',
+        meta: 'September 10th • 12:59 PM',
+        caption: '"The little message that started something beautiful. ❤️"'
+      });
+
+      setupImageMemory({
+        imgId: 'img-first-movie',
+        fallbackId: 'fallback-first-movie',
+        hintId: 'hint-first-movie',
+        uploadId: 'upload-first-movie',
+        triggerId: 'trigger-first-movie',
+        candidatePaths: [
+          'Scene008.jpg',
+          'assets/Scene008.jpeg',
+          'Scene008.jpeg',
+          'assets/Scene008.JPG',
+          'Scene008.JPG',
+          'assets/scene008.jpg',
+          'scene008.jpg',
+          'assets/Scene008.png',
+          'Scene008.png',
+          'assets/Scene008.webp',
+          'Scene008.webp',
+          'assets/first-movie.jpg',
+          'first-movie.jpg',
+          'assets/first-movie.jpeg',
+          'first-movie.jpeg',
+          'assets/first-movie.png',
+          'first-movie.png',
+          'assets/first_movie.jpg',
+          'first_movie.jpg',
+          'assets/first_movie.jpeg',
+          'first_movie.jpeg',
+          'assets/movie.jpg',
+          'movie.jpg',
+          'assets/Scene008.jpg.jpg',
+          'Scene008.jpg.jpg'
+        ],
+        title: 'Our First Movie Together 🎬',
+        meta: 'December 7th • 7:41 PM',
+        caption: '"It wasn\'t just a movie. It became a memory because I watched it with you. 🎬"'
+      });
+
+      // Memory 2: First Call Modal
+      const callModal = document.getElementById('call-modal');
+      const triggerCall = document.getElementById('trigger-first-call');
+      const closeCallBtn = document.getElementById('call-modal-close');
+
+      function openCallModal() {
+        callModal.classList.add('open');
+        callModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCallModal() {
+        callModal.classList.remove('open');
+        callModal.setAttribute('aria-hidden', 'true');
+      }
+
+      triggerCall.addEventListener('click', openCallModal);
+      triggerCall.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCallModal();
+        }
+      });
+      closeCallBtn.addEventListener('click', closeCallModal);
+      callModal.addEventListener('click', (e) => {
+        if (e.target === callModal) closeCallModal();
+      });
+
+      // Global Escape key handler for modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeCallModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MEMORY 3: CUSTOM ROMANTIC AUDIO PLAYER
+         ---------------------------------------------------------------------- */
+      const audio = document.getElementById('our-song-audio');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const progressTrack = document.getElementById('progress-track');
+      const progressFill = document.getElementById('progress-fill');
+      const currentTimeEl = document.getElementById('current-time');
+      const totalDurationEl = document.getElementById('total-duration');
+      const audioStatusText = document.getElementById('audio-status-text');
+      const fallbackAudio = document.getElementById('fallback-audio');
+      const uploadFirstSong = document.getElementById('upload-first-song');
+      const miniAudioPill = document.getElementById('mini-audio-pill');
+      const miniAudioLabel = document.getElementById('mini-audio-label');
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+
+      function syncPlayState(isPlaying) {
+        iconPlay.style.display = isPlaying ? 'none' : 'block';
+        iconPause.style.display = isPlaying ? 'block' : 'none';
+        playPauseBtn.setAttribute('aria-label', isPlaying ? 'Pause song' : 'Play song');
+        vinylDisc.classList.toggle('playing', isPlaying);
+        audioStatusText.textContent = isPlaying ? 'Now playing our song... 🎶' : 'Paused — press play anytime 💗';
+        miniAudioPill.classList.toggle('is-hidden', !isPlaying);
+        miniAudioLabel.textContent = isPlaying ? 'Our Song' : 'Paused';
+      }
+
+      async function togglePlayback() {
+        try {
+          if (audio.paused) {
+            await audio.play();
+            fallbackAudio.classList.remove('show');
+            syncPlayState(true);
+          } else {
+            audio.pause();
+            syncPlayState(false);
+          }
+        } catch (err) {
+          audioStatusText.textContent = 'Add the MP3 file to assets/ or load it below to preview';
+          fallbackAudio.classList.add('show');
+          syncPlayState(false);
+        }
+      }
+
+      playPauseBtn.addEventListener('click', togglePlayback);
+      miniAudioPill.addEventListener('click', togglePlayback);
+
+      audio.addEventListener('loadedmetadata', () => {
+        totalDurationEl.textContent = formatTime(audio.duration);
+        fallbackAudio.classList.remove('show');
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+        progressTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+      });
+
+      audio.addEventListener('ended', () => {
+        syncPlayState(false);
+        progressFill.style.width = '0%';
+        currentTimeEl.textContent = '0:00';
+      });
+
+      let triedAudioRootFallback = false;
+      function handleAudioError() {
+        // If assets/<song> fails, automatically try ./<song> (same folder as index.html)
+        if (!triedAudioRootFallback) {
+          triedAudioRootFallback = true;
+          audio.src = encodeURI('Hrudayam Jaripe - SenSongsmp3.Co.mp3');
+          audio.load();
+          return;
+        }
+        fallbackAudio.classList.add('show');
+        audioStatusText.textContent = 'Select your MP3 below to test in Preview 🎶';
+      }
+
+      audio.addEventListener('error', handleAudioError);
+      if (audio.error) {
+        handleAudioError();
+      }
+
+      // Seek by clicking/tapping progress bar
+      progressTrack.addEventListener('click', (e) => {
+        if (!audio.duration) return;
+        const rect = progressTrack.getBoundingClientRect();
+        const clickRatio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = clickRatio * audio.duration;
+      });
+
+      // Allow loading local MP3 during live preview testing
+      uploadFirstSong.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const url = URL.createObjectURL(file);
+          audio.src = url;
+          audio.load();
+          fallbackAudio.classList.remove('show');
+          audioStatusText.textContent = 'Loaded! Press play to listen 🎶';
+        } catch (err) {
+          console.error('Could not load local audio file:', err);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. PAGE 3: ENVELOPE OPENING & LETTER REVEAL
+         ---------------------------------------------------------------------- */
+      const envelopeWrapper = document.getElementById('envelope-wrapper');
+      const envelopeScene = document.getElementById('envelope-scene');
+      const btnOpenLetter = document.getElementById('btn-open-letter');
+      const letterPaperWrapper = document.getElementById('letter-paper-wrapper');
+      let letterOpened = false;
+
+      function openSecretLetter() {
+        if (letterOpened) return;
+        letterOpened = true;
+
+        envelopeScene.classList.add('opening');
+        btnOpenLetter.disabled = true;
+        btnOpenLetter.style.opacity = '0.7';
+
+        window.setTimeout(() => {
+          envelopeWrapper.style.opacity = '0';
+          envelopeWrapper.style.transform = 'translateY(-16px) scale(0.96)';
+
+          window.setTimeout(() => {
+            envelopeWrapper.classList.add('hidden-stage');
+            letterPaperWrapper.classList.add('revealed');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                letterPaperWrapper.classList.add('visible');
+              });
+            });
+          }, prefersReducedMotion ? 10 : 420);
+        }, prefersReducedMotion ? 10 : 920);
+      }
+
+      btnOpenLetter.addEventListener('click', openSecretLetter);
+      envelopeScene.addEventListener('click', openSecretLetter);
+      envelopeScene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSecretLetter();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. PAGE 4: PROPOSAL INTERACTIONS & YES CELEBRATION ENGINE
+         ---------------------------------------------------------------------- */
+      const askView = document.getElementById('proposal-ask-view');
+      const yesView = document.getElementById('proposal-yes-view');
+      const timeView = document.getElementById('proposal-time-view');
+
+      const btnYes = document.getElementById('btn-proposal-yes');
+      const btnTime = document.getElementById('btn-proposal-time');
+      const btnBackProposal = document.getElementById('btn-back-proposal');
+      const btnReplayCelebration = document.getElementById('btn-replay-celebration');
+
+      function showProposalView(viewEl) {
+        [askView, yesView, timeView].forEach((el) => el.classList.remove('active'));
+        viewEl.classList.add('active');
+      }
+
+      // Canvas Heart Explosion & Falling Orchid Petals Celebration
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let celebrationParticles = [];
+      let celebrationRunning = false;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawHeartShape(c, x, y, size, color, alpha, rot) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.globalAlpha = alpha;
+        c.fillStyle = color;
+        c.shadowColor = 'rgba(217, 107, 152, 0.55)';
+        c.shadowBlur = 10;
+        c.beginPath();
+        const s = size * 0.5;
+        c.moveTo(0, s * 0.4);
+        c.bezierCurveTo(-s, -s * 0.4, -s * 1.15, s * 0.6, 0, s * 1.45);
+        c.bezierCurveTo(s * 1.15, s * 0.6, s, -s * 0.4, 0, s * 0.4);
+        c.fill();
+        c.restore();
+      }
+
+      function drawPetalShape(c, x, y, size, color, alpha, rot) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.globalAlpha = alpha;
+        c.fillStyle = color;
+        c.beginPath();
+        c.ellipse(0, 0, size * 0.65, size * 0.34, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function triggerYesCelebration() {
+        if (prefersReducedMotion) return;
+
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.52;
+        const palette = ['#D96B98', '#F4B6CE', '#FFF8FB', '#E88FB4', '#C95B8A', '#F9CFE0'];
+
+        // Central Heart Explosion Burst
+        for (let i = 0; i < 85; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.6 + Math.random() * 8.5;
+          celebrationParticles.push({
+            kind: i % 3 === 0 ? 'petal' : 'heart',
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.2,
+            gravity: 0.085,
+            size: 10 + Math.random() * 14,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.005 + Math.random() * 0.004,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.1
+          });
+        }
+
+        // Shower of Falling Orchid Petals from Top
+        for (let j = 0; j < 55; j++) {
+          celebrationParticles.push({
+            kind: 'petal',
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * 240,
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: 1.4 + Math.random() * 2.2,
+            gravity: 0.012,
+            size: 12 + Math.random() * 10,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 0.95,
+            decay: 0.0028,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.06
+          });
+        }
+
+        if (!celebrationRunning) {
+          celebrationRunning = true;
+          requestAnimationFrame(animateCelebration);
+        }
+      }
+
+      function animateCelebration() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = celebrationParticles.length - 1; i >= 0; i--) {
+          const p = celebrationParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vrot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > window.innerHeight + 60) {
+            celebrationParticles.splice(i, 1);
+            continue;
+          }
+
+          if (p.kind === 'heart') {
+            drawHeartShape(ctx, p.x, p.y, p.size, p.color, p.alpha, p.rot);
+          } else {
+            drawPetalShape(ctx, p.x, p.y, p.size, p.color, p.alpha, p.rot);
+          }
+        }
+
+        if (celebrationParticles.length > 0) {
+          requestAnimationFrame(animateCelebration);
+        } else {
+          celebrationRunning = false;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      btnYes.addEventListener('click', () => {
+        showProposalView(yesView);
+        triggerYesCelebration();
+      });
+
+      btnReplayCelebration.addEventListener('click', triggerYesCelebration);
+
+      btnTime.addEventListener('click', () => {
+        showProposalView(timeView);
+      });
+
+      btnBackProposal.addEventListener('click', () => {
+        showProposalView(askView);
+      });
+    })();
+  </script>
+</body>
+</html>
