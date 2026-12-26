@@ -2573,12 +2573,17 @@
         triggerId: 'trigger-first-meeting',
         candidatePaths: [
           'first_meet.jpeg',
+          'Assets/first_meet.jpeg',
+          'assets/First_meet.jpeg',
+          'assets/first_meet.JPEG',
           'assets/first_meet.jpg',
           'first_meet.jpg',
+          'Assets/first_meet.jpg',
           'assets/first_meet.png',
           'first_meet.png',
           'assets/first-message.png',
           'first-message.png',
+          'Assets/first-message.png',
           'assets/first-message.jpeg',
           'first-message.jpeg',
           'assets/first-message.jpg',
@@ -2599,18 +2604,22 @@
         triggerId: 'trigger-first-movie',
         candidatePaths: [
           'Scene008.jpg',
+          'Assets/Scene008.jpg',
           'assets/Scene008.jpeg',
           'Scene008.jpeg',
           'assets/Scene008.JPG',
           'Scene008.JPG',
+          'assets/Scene008.JPEG',
           'assets/scene008.jpg',
           'scene008.jpg',
+          'Assets/scene008.jpg',
           'assets/Scene008.png',
           'Scene008.png',
           'assets/Scene008.webp',
           'Scene008.webp',
           'assets/first-movie.jpg',
           'first-movie.jpg',
+          'Assets/first-movie.jpg',
           'assets/first-movie.jpeg',
           'first-movie.jpeg',
           'assets/first-movie.png',
@@ -2735,15 +2744,29 @@
       audio.addEventListener('ended', () => {
         syncPlayState(false);
         progressFill.style.width = '0%';
+        progressTrack.setAttribute('aria-valuenow', '0');
         currentTimeEl.textContent = '0:00';
       });
 
-      let triedAudioRootFallback = false;
+      const audioCandidatePaths = [
+        'Hrudayam Jaripe - SenSongsmp3.Co.mp3',
+        'Assets/Hrudayam Jaripe - SenSongsmp3.Co.mp3',
+        'assets/Hrudayam Jaripe - SenSongsMp3.Co.mp3',
+        'Hrudayam Jaripe - SenSongsMp3.Co.mp3',
+        'assets/first-song.mp3',
+        'first-song.mp3',
+        'Assets/first-song.mp3',
+        'assets/song.mp3',
+        'song.mp3'
+      ];
+      let audioCandidateIndex = 0;
+      let usingManualAudioUpload = false;
+
       function handleAudioError() {
-        // If assets/<song> fails, automatically try ./<song> (same folder as index.html)
-        if (!triedAudioRootFallback) {
-          triedAudioRootFallback = true;
-          audio.src = encodeURI('Hrudayam Jaripe - SenSongsmp3.Co.mp3');
+        // Automatically try alternative folder/casing/filename paths on live servers
+        if (!usingManualAudioUpload && audioCandidateIndex < audioCandidatePaths.length) {
+          const nextAudioPath = audioCandidatePaths[audioCandidateIndex++];
+          audio.src = encodeURI(nextAudioPath);
           audio.load();
           return;
         }
@@ -2768,6 +2791,7 @@
       uploadFirstSong.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        usingManualAudioUpload = true;
         try {
           const url = URL.createObjectURL(file);
           audio.src = url;
